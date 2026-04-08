@@ -21,6 +21,14 @@ const dbConfig = {
     database: process.env.DB_NAME || 'library_management'
 };
 
+// Cloud databases like Aiven strictly require an SSL connection.
+// If we are connecting to a remote host, automatically attach the SSL config!
+if (process.env.DB_HOST && process.env.DB_HOST !== '127.0.0.1' && process.env.DB_HOST !== 'localhost') {
+    dbConfig.ssl = {
+        rejectUnauthorized: false
+    };
+}
+
 async function getConnection() {
     return await mysql.createConnection(dbConfig);
 }

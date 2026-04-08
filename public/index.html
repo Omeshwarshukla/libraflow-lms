@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Library Management System – Manage students, books, and transactions with a modern dashboard interface.">
+    <title>Library Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ====== Sidebar ====== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    <line x1="8" y1="7" x2="16" y2="7" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+            </div>
+            <span class="brand-text">LibraFlow</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-panel="dashboard" id="nav-dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                </svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-panel="add-student" id="nav-add-student">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <line x1="19" y1="8" x2="19" y2="14" />
+                    <line x1="22" y1="11" x2="16" y2="11" />
+                </svg>
+                <span>Add Student</span>
+            </button>
+            <button class="nav-item" data-panel="add-book" id="nav-add-book">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 7v14" />
+                    <path
+                        d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3H3z" />
+                </svg>
+                <span>Add Book</span>
+            </button>
+            <button class="nav-item" data-panel="issue-book" id="nav-issue-book">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="12" y1="18" x2="12" y2="12" />
+                    <line x1="9" y1="15" x2="15" y2="15" />
+                </svg>
+                <span>Issue Book</span>
+            </button>
+            <button class="nav-item" data-panel="return-book" id="nav-return-book">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 11 12 14 22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+                <span>Return Book</span>
+            </button>
+            <button class="nav-item" data-panel="student-info" id="nav-student-info">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <polyline points="16 11 18 13 22 9" />
+                </svg>
+                <span>Student Info</span>
+            </button>
+            <button class="nav-item" data-panel="records" id="nav-records">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="6" x2="21" y2="6" />
+                    <line x1="8" y1="12" x2="21" y2="12" />
+                    <line x1="8" y1="18" x2="21" y2="18" />
+                    <line x1="3" y1="6" x2="3.01" y2="6" />
+                    <line x1="3" y1="12" x2="3.01" y2="12" />
+                    <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
+                <span>Records</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-text">DBMS Project</div>
+        </div>
+    </aside>
+
+    <!-- ====== Main Content ====== -->
+    <main class="main-content" id="main-content">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menu-toggle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <h1 class="header-title" id="page-title">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="status-indicator" id="db-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Checking...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ====== PANELS ====== -->
+
+        <!-- Dashboard Panel -->
+        <section class="panel active" id="panel-dashboard">
+            <div class="stats-grid">
+                <div class="stat-card stat-students">
+                    <div class="stat-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="stat-students">0</span>
+                        <span class="stat-label">Total Students</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-books">
+                    <div class="stat-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 7v14" />
+                            <path
+                                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3H3z" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="stat-books">0</span>
+                        <span class="stat-label">Total Books</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-issued">
+                    <div class="stat-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="stat-issued">0</span>
+                        <span class="stat-label">Active Issues</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-overdue">
+                    <div class="stat-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="stat-overdue">0</span>
+                        <span class="stat-label">Overdue</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Tables -->
+            <div class="dashboard-tables">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Recent Students</h2>
+                        <button class="btn btn-ghost" onclick="switchPanel('add-student')">+ Add</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="dashboard-students-table">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Division</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Book Inventory</h2>
+                        <button class="btn btn-ghost" onclick="switchPanel('add-book')">+ Add</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="dashboard-books-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Available</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Student Panel -->
+        <section class="panel" id="panel-add-student">
+            <div class="form-card">
+                <div class="form-header">
+                    <div class="form-icon gradient-purple">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <line x1="19" y1="8" x2="19" y2="14" />
+                            <line x1="22" y1="11" x2="16" y2="11" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Register New Student</h2>
+                        <p>Add a student to the library system</p>
+                    </div>
+                </div>
+                <form id="add-student-form" autocomplete="off">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="student-roll">Roll Number</label>
+                            <input type="text" id="student-roll" placeholder="e.g. CS101" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-name">Full Name</label>
+                            <input type="text" id="student-name" placeholder="e.g. Aarav Sharma" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-dept">Department</label>
+                            <input type="text" id="student-dept" placeholder="e.g. Computer Science" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-div">Division</label>
+                            <input type="text" id="student-div" placeholder="e.g. A" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" id="add-student-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Register Student
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Add Book Panel -->
+        <section class="panel" id="panel-add-book">
+            <div class="form-card">
+                <div class="form-header">
+                    <div class="form-icon gradient-blue">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 7v14" />
+                            <path
+                                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3H3z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Add New Book</h2>
+                        <p>Add a book to the library inventory</p>
+                    </div>
+                </div>
+                <form id="add-book-form" autocomplete="off">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="book-title">Book Title</label>
+                            <input type="text" id="book-title" placeholder="e.g. Introduction to Algorithms" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-author">Author</label>
+                            <input type="text" id="book-author" placeholder="e.g. Thomas H. Cormen" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-copies">Number of Copies</label>
+                            <input type="number" id="book-copies" min="1" value="1" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" id="add-book-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Add Book
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Issue Book Panel -->
+        <section class="panel" id="panel-issue-book">
+            <div class="form-card">
+                <div class="form-header">
+                    <div class="form-icon gradient-amber">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="12" y1="18" x2="12" y2="12" />
+                            <line x1="9" y1="15" x2="15" y2="15" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Issue a Book</h2>
+                        <p>Assign a book to a registered student</p>
+                    </div>
+                </div>
+                <form id="issue-book-form" autocomplete="off">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="issue-roll">Student Roll Number</label>
+                            <input type="text" id="issue-roll" placeholder="e.g. CS101" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="issue-bookid">Book ID</label>
+                            <input type="number" id="issue-bookid" min="1" placeholder="e.g. 1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="issue-dept">Student Department</label>
+                            <input type="text" id="issue-dept" placeholder="e.g. Computer Science" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="issue-div">Division / Sec</label>
+                            <input type="text" id="issue-div" placeholder="e.g. A" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" id="issue-book-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg>
+                        Issue Book
+                    </button>
+                </form>
+                <div id="issue-result" class="result-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- Return Book Panel -->
+        <section class="panel" id="panel-return-book">
+            <div class="form-card">
+                <div class="form-header">
+                    <div class="form-icon gradient-green">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="9 11 12 14 22 4" />
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Return a Book</h2>
+                        <p>Process book return for a student</p>
+                    </div>
+                </div>
+                <form id="return-book-form" autocomplete="off">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="return-roll">Student Roll Number</label>
+                            <input type="text" id="return-roll" placeholder="e.g. CS101" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="return-bookid">Book ID</label>
+                            <input type="number" id="return-bookid" min="1" placeholder="e.g. 1" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" id="return-book-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="9 11 12 14 22 4" />
+                        </svg>
+                        Return Book
+                    </button>
+                </form>
+                <div id="return-result" class="result-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- Records Panel -->
+        <section class="panel" id="panel-records">
+            <div class="records-tabs">
+                <button class="tab-btn active" data-tab="tab-students" id="tab-btn-students">Students</button>
+                <button class="tab-btn" data-tab="tab-books" id="tab-btn-books">Books</button>
+                <button class="tab-btn" data-tab="tab-issued" id="tab-btn-issued">Issued Books</button>
+            </div>
+
+            <div class="tab-content active" id="tab-students">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>All Students</h2>
+                        <button class="btn btn-ghost" onclick="loadStudents()" id="refresh-students-btn">↻
+                            Refresh</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Division</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-books">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>All Books</h2>
+                        <button class="btn btn-ghost" onclick="loadBooks()" id="refresh-books-btn">↻ Refresh</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="books-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Total</th>
+                                    <th>Available</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-issued">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Issued Books Log</h2>
+                        <button class="btn btn-ghost" onclick="loadIssuedBooks()" id="refresh-issued-btn">↻
+                            Refresh</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="issued-table">
+                            <thead>
+                                <tr>
+                                    <th>Issue ID</th>
+                                    <th>Roll No</th>
+                                    <th>Student</th>
+                                    <th>Book</th>
+                                    <th>Issue Date</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Info Panel -->
+        <section class="panel" id="panel-student-info">
+            <div class="form-card" style="max-width: 100%; margin-bottom: 24px;">
+                <div class="form-header">
+                    <div class="form-icon gradient-brand">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Student Lookup</h2>
+                        <p>Search for a student and view their issued books</p>
+                    </div>
+                </div>
+                <form id="student-info-form" autocomplete="off" style="display: flex; gap: 12px; align-items: flex-end;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="search-student-roll">Enter Roll Number</label>
+                        <input type="text" id="search-student-roll" placeholder="e.g. CS101" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="search-student-btn" style="height: 45px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        Search
+                    </button>
+                </form>
+            </div>
+
+            <div id="student-info-result" style="display: none;">
+                <div class="stats-grid" style="grid-template-columns: 1fr;">
+                    <div class="stat-card" style="border-left: 4px solid var(--accent-purple);">
+                        <div class="stat-info">
+                            <span class="stat-number" id="info-student-name">Name</span>
+                            <span class="stat-label">
+                                Roll No: <strong id="info-student-roll" style="color: var(--text-heading);">N/A</strong> | 
+                                Dept: <strong id="info-student-dept" style="color: var(--text-heading);">N/A</strong> | 
+                                Div: <strong id="info-student-div" style="color: var(--text-heading);">N/A</strong>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Books Currently Issued</h2>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="student-info-issued-table">
+                            <thead>
+                                <tr>
+                                    <th>Issue ID</th>
+                                    <th>Book ID</th>
+                                    <th>Title</th>
+                                    <th>Issue Date</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
